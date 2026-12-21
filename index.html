@@ -7,8 +7,8 @@
     <meta name="description" content="撃ったら、世界が動き出す。小さなタンクと、発見いっぱいの草原へ。" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='5' y='30' width='54' height='26' rx='12' fill='%232d6153'/%3E%3Crect x='14' y='19' width='36' height='27' rx='9' fill='%23efb94b'/%3E%3Crect x='27' y='4' width='10' height='30' rx='4' fill='%23edeee0'/%3E%3C/svg%3E" />
     <title>わくわくタンクアドベンチャー</title>
-    <script type="module" crossorigin src="./assets/index-DN7yCcKJ.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CHrb3YDR.css">
+    <script type="module" crossorigin src="/assets/index-B19m_rDN.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-C6-aLj6I.css">
   </head>
   <body>
     <aside class="desktop-note left-note" aria-label="ゲームについて">
@@ -23,6 +23,15 @@
         <button id="auto" class="auto-button" aria-label="自動前進" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="m8 5 10 7-10 7Z"/></svg><span>AUTO</span><i></i></button>
         <div class="hud-actions"><button id="rebuild" class="icon-button" hidden aria-label="近くの積み木をもう一度"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 8M4 4v6h6"/></svg></button><button id="sound" class="icon-button" aria-label="音を消す" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="m11 4-5 5H3v6h3l5 5Z"/><path class="sound-waves" d="M15 8q5 4 0 8m3-11q8 7 0 14"/></svg></button><button id="pause" class="icon-button" aria-label="一時停止"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div>
       </header>
+      <div id="tower-status" hidden><b id="tower-time"></b><span id="tower-score"></span></div>
+      <div id="gatling-bonus" hidden>
+        <canvas id="max-exhaust" width="320" height="240" aria-hidden="true" hidden></canvas>
+        <span class="charge-flare" aria-hidden="true"></span>
+        <div id="bonus-meter" role="progressbar" aria-label="ガトリングボーナス" aria-valuemin="0"><i></i><b id="bonus-count" aria-hidden="true"></b></div>
+        <button id="gatling-toggle" type="button" aria-label="常時ガトリング" aria-pressed="false"></button>
+        <strong id="bonus-call" role="status" hidden>ガトリングモード！</strong>
+      </div>
+      <div id="tower-guide" hidden><strong id="tower-message" role="status"></strong></div>
       <div id="location" class="location"><span id="location-number">01</span><div><span id="location-name">はじまりの草原</span><small id="location-english">THE MEADOW</small></div><svg viewBox="0 0 32 32"><path d="m3 25 9-17 6 10 4-7 8 14Z"/><path d="m9 14 3 3 3-3"/></svg></div>
       <div id="journey" class="journey" role="progressbar" aria-label="おやままでの道" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div><i id="journey-fill"></i></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V3m0 0c5-4 9 4 14 0v10c-5 4-9-4-14 0"/></svg></div>
       <div class="speed-wind" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -72,6 +81,10 @@
             </span>
             <span class="stage-info"><span><strong>ランダムコース</strong><small>まいかい ちがう つみき <b>180m</b></small></span><span class="stage-play" aria-hidden="true">▶</span></span>
           </button>
+          <button id="start-tower" class="stage-card tower-card" data-stage="tower" disabled>
+            <span class="tower-art" aria-hidden="true"><i>♥︎</i><i>◆</i><i>★</i></span>
+            <span class="stage-info"><span><strong>れんさタワー</strong><small>いろをねらって 大れんさ！ <b>5分</b></small></span><span class="stage-play" aria-hidden="true">▶</span></span>
+          </button>
         </div>
         <p id="select-status" class="select-caption" role="status">じゅんびちゅう…</p>
       </section>
@@ -79,6 +92,6 @@
       <div id="finish-screen" class="finish-screen" hidden><div class="finish-title" role="status"><span aria-hidden="true">⚑</span><h2 id="finish-message">おやまに、とうちゃく！</h2></div><button id="play-again" class="start-button"><span aria-hidden="true">↻</span> もういっかい</button><button id="finish-select" class="text-button">コースをえらぶ <span aria-hidden="true">→</span></button></div>
       <div id="error" class="error" hidden role="alert"><h2>画面を準備できませんでした</h2><p>WebGL対応のブラウザーで、もう一度開いてください。</p><button onclick="location.reload()">もう一度ためす</button></div>
     </main>
-    <aside class="desktop-note right-note" aria-label="操作方法"><div class="field-note"><span class="eyebrow">FIELD NOTES — 01</span><h2>世界に、<br />ちょっかいを。</h2><p>こわせる岩。おどるロボット。<br />いつもの景色に、<br />ふしぎが隠れている。</p></div><ol class="controls"><li><span class="control-icon">↖</span><div>タップで、ぽんっ。<small>CLICK TO SHOOT</small></div></li><li><span class="control-icon">◎</span><div>ためて、どーん！<small>HOLD & RELEASE</small></div></li><li><span class="control-icon">»</span><div>はねぐつで、びゅん。<small>FIND A LITTLE BOOST</small></div></li></ol><p class="keyboard-note">PCでは <kbd>←</kbd> <kbd>→</kbd> で移動<br /><kbd>SPACE</kbd> でも撃てるよ</p><span class="edition">NO SCORE. JUST WONDER.</span></aside>
+    <aside class="desktop-note right-note" aria-label="操作方法"><div class="field-note"><span class="eyebrow">FIELD NOTES — 01</span><h2>世界に、<br />ちょっかいを。</h2><p>こわせる岩。おどるロボット。<br />いつもの景色に、<br />ふしぎが隠れている。</p></div><ol class="controls"><li><span class="control-icon">↖</span><div>タップで、ぽんっ。<small>CLICK TO SHOOT</small></div></li><li><span class="control-icon">◎</span><div>ためて、どーん！<small>HOLD & RELEASE</small></div></li><li><span class="control-icon">»</span><div>はねぐつで、びゅん。<small>FIND A LITTLE BOOST</small></div></li></ol><p class="keyboard-note">PCでは <kbd>←</kbd> <kbd>→</kbd> で移動<br /><kbd>SPACE</kbd> でも撃てるよ</p><span class="edition">WAKUWAKU TANK ADVENTURE</span></aside>
   </body>
 </html>
